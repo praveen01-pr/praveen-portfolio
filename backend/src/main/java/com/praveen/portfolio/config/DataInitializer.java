@@ -94,6 +94,24 @@ public class DataInitializer implements CommandLineRunner {
     }
 
     private void seedProjects() {
+        // Ensure CaptionAI and PG Made Eazy always appear first
+        projectRepository.findBySlug("captionai-ai-image-caption-generator").ifPresent(p -> {
+            p.setCreatedAt(Instant.now());
+            projectRepository.save(p);
+        });
+        projectRepository.findBySlug("pg-made-eazy").ifPresent(p -> {
+            p.setCreatedAt(Instant.now().minusSeconds(86400));
+            projectRepository.save(p);
+        });
+        projectRepository.findBySlug("aviation-crash-data-analytics").ifPresent(p -> {
+            p.setCreatedAt(Instant.now().minusSeconds(86400 * 10));
+            projectRepository.save(p);
+        });
+        projectRepository.findBySlug("youtube-analytics-dashboard").ifPresent(p -> {
+            p.setCreatedAt(Instant.now().minusSeconds(86400 * 20));
+            projectRepository.save(p);
+        });
+
         if (projectRepository.count() == 0) {
             // Project 1
             Project p1 = new Project();
@@ -106,7 +124,7 @@ public class DataInitializer implements CommandLineRunner {
             p1.setLiveDemoUrl("");
             p1.setImageUrl("https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=1000&auto=format&fit=crop&q=80");
             p1.setFeatured(true);
-            p1.setCreatedAt(Instant.now().minusSeconds(86400 * 30));
+            p1.setCreatedAt(Instant.now());
             p1.setUpdatedAt(Instant.now());
             projectRepository.save(p1);
 
@@ -121,7 +139,7 @@ public class DataInitializer implements CommandLineRunner {
             p2.setLiveDemoUrl("");
             p2.setImageUrl("https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?w=1000&auto=format&fit=crop&q=80");
             p2.setFeatured(true);
-            p2.setCreatedAt(Instant.now().minusSeconds(86400 * 20));
+            p2.setCreatedAt(Instant.now().minusSeconds(86400));
             p2.setUpdatedAt(Instant.now());
             projectRepository.save(p2);
 
@@ -151,7 +169,7 @@ public class DataInitializer implements CommandLineRunner {
             p4.setLiveDemoUrl("");
             p4.setImageUrl("https://images.unsplash.com/photo-1611162617213-7d7a39e9b1d7?w=1000&auto=format&fit=crop&q=80");
             p4.setFeatured(true);
-            p4.setCreatedAt(Instant.now().minusSeconds(86400 * 5));
+            p4.setCreatedAt(Instant.now().minusSeconds(86400 * 20));
             p4.setUpdatedAt(Instant.now());
             projectRepository.save(p4);
 
