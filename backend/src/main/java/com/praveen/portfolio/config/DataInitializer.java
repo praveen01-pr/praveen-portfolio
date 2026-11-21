@@ -94,13 +94,15 @@ public class DataInitializer implements CommandLineRunner {
     }
 
     private void seedProjects() {
-        // Ensure CaptionAI and PG Made Eazy always appear first
-        projectRepository.findBySlug("captionai-ai-image-caption-generator").ifPresent(p -> {
+        // Ensure PG Made Eazy is #1 priority, CaptionAI is #2 with live Vercel links
+        projectRepository.findBySlug("pg-made-eazy").ifPresent(p -> {
+            p.setLiveDemoUrl("https://p-gmade-eazyyy.vercel.app/");
             p.setCreatedAt(Instant.now());
             projectRepository.save(p);
         });
-        projectRepository.findBySlug("pg-made-eazy").ifPresent(p -> {
-            p.setCreatedAt(Instant.now().minusSeconds(86400));
+        projectRepository.findBySlug("captionai-ai-image-caption-generator").ifPresent(p -> {
+            p.setLiveDemoUrl("https://caption-ai-alpha.vercel.app/");
+            p.setCreatedAt(Instant.now().minusSeconds(3600));
             projectRepository.save(p);
         });
         projectRepository.findBySlug("aviation-crash-data-analytics").ifPresent(p -> {
@@ -113,33 +115,33 @@ public class DataInitializer implements CommandLineRunner {
         });
 
         if (projectRepository.count() == 0) {
-            // Project 1
+            // Project 1: PG Made Eazy (Priority 1)
             Project p1 = new Project();
-            p1.setTitle("CaptionAI – AI Image Caption Generator");
-            p1.setSlug("captionai-ai-image-caption-generator");
-            p1.setDescription("An AI-powered image captioning application that generates natural language descriptions from uploaded images.");
-            p1.setDetailedDescription("An AI-powered image captioning application that generates natural language descriptions from uploaded images. Implementation includes image upload, Vision Transformer (ViT) feature extraction, GPT-2 caption generation, LoRA fine-tuning for parameter-efficient adaptation, REST API integration, and evaluation using METEOR, ROUGE-L, and SacreBLEU.");
-            p1.setTechnologies(Arrays.asList("React", "Next.js", "Node.js", "Vision Transformer", "GPT-2", "LoRA", "Flickr30k", "PyTorch"));
-            p1.setGithubUrl("https://github.com/praveen01-pr/TridentCaptionAI.git");
-            p1.setLiveDemoUrl("");
-            p1.setImageUrl("https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=1000&auto=format&fit=crop&q=80");
+            p1.setTitle("PG Made Eazy");
+            p1.setSlug("pg-made-eazy");
+            p1.setDescription("A full-stack PG accommodation management and discovery application.");
+            p1.setDetailedDescription("A comprehensive accommodation discovery and management platform designed to streamline searching, booking, and administrative oversight for paying guest accommodations. Built with a React frontend, robust Spring Boot REST backend, MongoDB, and secure JWT authentication.");
+            p1.setTechnologies(Arrays.asList("React", "Spring Boot", "Java", "MongoDB", "REST APIs", "JWT", "Tailwind CSS"));
+            p1.setGithubUrl("https://github.com/praveen01-pr/PGMadeEazyyy.git");
+            p1.setLiveDemoUrl("https://p-gmade-eazyyy.vercel.app/");
+            p1.setImageUrl("https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?w=1000&auto=format&fit=crop&q=80");
             p1.setFeatured(true);
             p1.setCreatedAt(Instant.now());
             p1.setUpdatedAt(Instant.now());
             projectRepository.save(p1);
 
-            // Project 2
+            // Project 2: CaptionAI (Priority 2)
             Project p2 = new Project();
-            p2.setTitle("PG Made Eazy");
-            p2.setSlug("pg-made-eazy");
-            p2.setDescription("A full-stack PG accommodation management and discovery application.");
-            p2.setDetailedDescription("A comprehensive accommodation discovery and management platform designed to streamline searching, booking, and administrative oversight for paying guest accommodations. Built with a React frontend, robust Spring Boot REST backend, MongoDB, and secure JWT authentication.");
-            p2.setTechnologies(Arrays.asList("React", "Spring Boot", "Java", "MongoDB", "REST APIs", "JWT", "Tailwind CSS"));
-            p2.setGithubUrl("https://github.com/praveen01-pr/PGMadeEazyyy.git");
-            p2.setLiveDemoUrl("");
-            p2.setImageUrl("https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?w=1000&auto=format&fit=crop&q=80");
+            p2.setTitle("CaptionAI – AI Image Caption Generator");
+            p2.setSlug("captionai-ai-image-caption-generator");
+            p2.setDescription("An AI-powered image captioning application that generates natural language descriptions from uploaded images.");
+            p2.setDetailedDescription("An AI-powered image captioning application that generates natural language descriptions from uploaded images. Implementation includes image upload, Vision Transformer (ViT) feature extraction, GPT-2 caption generation, LoRA fine-tuning for parameter-efficient adaptation, REST API integration, and evaluation using METEOR, ROUGE-L, and SacreBLEU.");
+            p2.setTechnologies(Arrays.asList("React", "Next.js", "Node.js", "Vision Transformer", "GPT-2", "LoRA", "Flickr30k", "PyTorch"));
+            p2.setGithubUrl("https://github.com/praveen01-pr/TridentCaptionAI.git");
+            p2.setLiveDemoUrl("https://caption-ai-alpha.vercel.app/");
+            p2.setImageUrl("https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=1000&auto=format&fit=crop&q=80");
             p2.setFeatured(true);
-            p2.setCreatedAt(Instant.now().minusSeconds(86400));
+            p2.setCreatedAt(Instant.now().minusSeconds(3600));
             p2.setUpdatedAt(Instant.now());
             projectRepository.save(p2);
 

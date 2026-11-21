@@ -173,10 +173,11 @@ export default function ProjectsPage() {
                         href={project.liveDemoUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="p-2 rounded-lg bg-[#14161a] border border-[#20232a] text-[#a1a1aa] hover:text-[#ccff00] hover:border-[#ccff00] transition-all"
-                        title="Live Demo"
+                        className="inline-flex items-center space-x-1.5 px-3 py-1.5 rounded-lg bg-[#ccff00] text-[#0a0b0d] text-xs font-mono font-bold hover:bg-[#bceb00] hover:shadow-neon-sm transition-all"
+                        title="Open Live Vercel App"
                       >
-                        <ExternalLink className="w-4 h-4" />
+                        <span>Live Demo</span>
+                        <ExternalLink className="w-3.5 h-3.5" />
                       </a>
                     )}
                   </div>
