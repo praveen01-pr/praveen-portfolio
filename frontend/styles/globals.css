@@ -1,0 +1,6 @@
+/* Component and utility custom style exports */
+@layer utilities {
+  .neon-glow-accent {
+    box-shadow: 0 0 20px -3px rgba(204, 255, 0, 0.35);
+  }
+}
